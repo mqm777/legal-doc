@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.name }}{% endblock %}
+
+{% block content %}
+<a href="/" class="back-link">&larr; Назад к списку</a>
+<h1>{{ doc.icon }} {{ doc.name }}</h1>
+
+<form method="POST" class="doc-form" id="docForm">
+    {% for field in doc.fields %}
+    <div class="form-group">
+        <label for="{{ field.name }}">{{ field.label }}</label>
+        {% if field.type == "textarea" %}
+        <textarea id="{{ field.name }}" name="{{ field.name }}" rows="4" required></textarea>
+        {% elif field.type == "date" %}
+        <input type="date" id="{{ field.name }}" name="{{ field.name }}" required>
+        {% else %}
+        <input type="text" id="{{ field.name }}" name="{{ field.name }}" required>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary" onclick="submitForm('pdf')">Скачать PDF</button>
+        <button type="submit" class="btn btn-secondary" onclick="submitForm('docx')">Скачать DOCX</button>
+    </div>
+</form>
+
+<script>
+function submitForm(format) {
+    const form = document.getElementById('docForm');
+    form.action = '/document/{{ doc_type }}/generate?format=' + format;
+}
+</script>
+{% endblock %}

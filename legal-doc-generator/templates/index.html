@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Генератор юридических документов{% endblock %}
+
+{% block content %}
+<h1>Генератор юридических документов</h1>
+<p class="subtitle">Выберите тип документа для заполнения</p>
+
+<div class="cards">
+    {% for key, doc in documents.items() %}
+    <a href="/document/{{ key }}" class="card">
+        <span class="card-icon">{{ doc.icon }}</span>
+        <span class="card-title">{{ doc.name }}</span>
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}
